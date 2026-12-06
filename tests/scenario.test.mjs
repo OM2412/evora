@@ -4,7 +4,7 @@ import fs from 'node:fs'
 import sites from '../src/data/candidateSites.js'
 import { rankCandidateSites, calculateSuitability } from '../src/utils/siteScoring.js'
 import { calculateDistanceKm, selectRecommendedSites } from '../src/utils/siteOptimization.js'
-import { unpackReport } from '../src/services/analysisApi.js'
+import { unpackReport, resolveSelectedSite } from '../src/services/analysisApi.js'
 
 test('backend dataset preserves all original candidate values', () => {
   assert.deepEqual(JSON.parse(fs.readFileSync(new URL('../backend/src/main/resources/dataset.json', import.meta.url))).sites, sites)
@@ -30,4 +30,12 @@ test('API adapter keeps all candidate evidence and ranks selected sites by score
   assert.equal(unpacked.rankedSites.length, 16)
   assert.equal(unpacked.recommendedSites[0].id, rankedSites[0].site.id)
   assert.equal(unpacked.recommendedSites[1].recommendationRank, 2)
+})
+
+test('selected-site detail preserves recommendation rank and distinguishes other candidates', () => {
+  const ranked = [{ id: 'A', rank: 1 }, { id: 'B', rank: 2 }]
+  const recommended = [{ ...ranked[0], recommendationRank: 1 }]
+  assert.equal(resolveSelectedSite(ranked, recommended, 'A').recommendationRank, 1)
+  assert.equal(resolveSelectedSite(ranked, recommended, 'B').recommendationRank, undefined)
+  assert.equal(resolveSelectedSite([], [], null), null)
 })

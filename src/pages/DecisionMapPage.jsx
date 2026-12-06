@@ -8,7 +8,7 @@ import AnalysisPanel from '../components/dashboard/AnalysisPanel'
 import candidateSites from '../data/candidateSites'
 import { rankCandidateSites } from '../utils/siteScoring'
 import { selectRecommendedSites } from '../utils/siteOptimization'
-import { analyzeScenario, loadDataset, unpackReport } from '../services/analysisApi'
+import { analyzeScenario, loadDataset, unpackReport, resolveSelectedSite } from '../services/analysisApi'
 import './DecisionMapPage.css'
 
 function DecisionMapPage() {
@@ -43,7 +43,7 @@ function DecisionMapPage() {
   const localRanked = mode === 'demo' ? rankCandidateSites(candidateSites, appliedScenario.optimizationGoal) : []
   const localSelected = mode === 'demo' ? selectRecommendedSites(localRanked, appliedScenario.stationCount, appliedScenario.minimumSpacing) : []
   const { rankedSites, recommendedSites } = report && mode === 'backend' ? unpackReport(report) : { rankedSites: localRanked, recommendedSites: localSelected }
-  const currentSelectedSite = rankedSites.find(site => site.id === selectedSite?.id) || recommendedSites[0] || null
+  const currentSelectedSite = resolveSelectedSite(rankedSites, recommendedSites, selectedSite?.id)
   const switchMode = value => {
     if (value === 'demo') { setOptimizationGoal('balanced'); setAppliedScenario({ stationCount, optimizationGoal: 'balanced', minimumSpacing: Number(minimumSpacing) }) }
     setMode(value); setReport(null); setDataset(null); setSelectedSite(null); setError(''); setLoadingDataset(value === 'backend')

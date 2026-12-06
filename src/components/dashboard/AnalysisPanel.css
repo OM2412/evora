@@ -24,3 +24,5 @@
 .analysis-panel summary {cursor:pointer;}
 .analysis-panel__download {margin-top:16px;background:#b4f4cc;color:#10231a;border:0;border-radius:7px;padding:10px 14px;font-weight:600;cursor:pointer;}
 @media(max-width:650px){.analysis-panel{padding:16px;}.analysis-panel__metrics{grid-template-columns:1fr;}}
+.analysis-panel__stability > div > span {white-space:nowrap;min-width:52px;}
+.analysis-panel__stability strong {white-space:nowrap;}

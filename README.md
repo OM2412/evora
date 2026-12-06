@@ -137,8 +137,8 @@ geographic input accuracy. See the verification record for checks actually execu
 ## Deployment scaffold
 
 `docker compose up --build` serves a same-origin UI/API at `http://localhost:8088`.
-Dockerfiles and Nginx configuration are supplied as a scaffold. Nginx bounds API
-request rates and bodies; API compute and container memory are bounded. Public
+Dockerfiles and Nginx configuration have been built and smoke-tested in CI.
+Nginx bounds analysis request rates and all request bodies; API compute and container memory are bounded. Public
 hosting additionally needs TLS, monitoring, dependency review and operational
 validation. Pin container image digests for a controlled release. Do not call this
 production ready solely because it has Dockerfiles.

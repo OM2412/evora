@@ -336,3 +336,4 @@
 
   background: var(--border-primary);
 }
+.site-detail-panel__contributions {margin:12px 0 0;padding-left:16px;color:#a8c0b1;font-size:11px;line-height:1.7;}

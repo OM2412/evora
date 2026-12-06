@@ -27,3 +27,8 @@ export function unpackReport(report) {
     .map((site, index) => ({ ...site, recommendationRank: index + 1 }))
   return { rankedSites, recommendedSites }
 }
+
+export function resolveSelectedSite(rankedSites, recommendedSites, selectedId) {
+  return recommendedSites.find(site => site.id === selectedId) ||
+    rankedSites.find(site => site.id === selectedId) || recommendedSites[0] || null
+}

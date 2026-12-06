@@ -70,7 +70,7 @@ function SiteDetailPanel({ site }) {
       <div className="site-detail-panel__header">
 
         <span className="site-detail-panel__eyebrow">
-          RECOMMENDED SITE
+          {site.recommendationRank ? 'SELECTED SITE' : 'CANDIDATE SITE'}
         </span>
 
         <div className="site-detail-panel__title-row">
