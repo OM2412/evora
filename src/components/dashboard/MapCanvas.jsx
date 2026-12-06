@@ -593,7 +593,7 @@ function MapCanvas({
           </span>
 
           <strong>
-            Live Layers
+            Illustrative Layers
           </strong>
 
         </div>

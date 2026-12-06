@@ -33,19 +33,19 @@ function SiteDetailPanel({ site }) {
   const factors = [
     {
       label: 'demand potential',
-      value: site.demandScore,
+      value: site.contributions?.demand ?? site.demandScore,
     },
     {
       label: 'road accessibility',
-      value: site.accessibilityScore,
+      value: site.contributions?.accessibility ?? site.accessibilityScore,
     },
     {
       label: 'charging coverage gap',
-      value: site.chargingGapScore,
+      value: site.contributions?.chargingGap ?? site.chargingGapScore,
     },
     {
       label: 'renewable integration potential',
-      value: site.renewableScore,
+      value: site.contributions?.renewable ?? site.renewableScore,
     },
   ]
 
@@ -56,11 +56,9 @@ function SiteDetailPanel({ site }) {
     )
     .slice(0, 2)
 
-  const recommendationReason =
-    `${site.name} performs strongly in ` +
-    `${strongestFactors[0].label} and ` +
-    `${strongestFactors[1].label}, while satisfying ` +
-    `the current spatial selection constraints.`
+  const recommendationReason = site.contributions
+    ? `${site.name}'s largest weighted contributions are ${strongestFactors[0].label} and ${strongestFactors[1].label}. ${site.recommendationRank ? 'It is part of the selected subset under the current spacing constraint.' : 'It is a candidate, not a selected recommendation.'}`
+    : `${site.name}'s highest demonstration factors are ${strongestFactors[0].label} and ${strongestFactors[1].label}. This is an illustrative score comparison.`
 
   return (
     <aside className="site-detail-panel">
@@ -90,7 +88,7 @@ function SiteDetailPanel({ site }) {
           </div>
 
           <span className="site-detail-panel__rank">
-            #{site.recommendationRank}
+            {site.recommendationRank ? `#${site.recommendationRank}` : `Rank ${site.rank}`}
           </span>
 
         </div>
@@ -108,7 +106,7 @@ function SiteDetailPanel({ site }) {
       <div className="site-detail-panel__score">
 
         <strong>
-          {site.overallScore}
+          {site.overallScore.toFixed(1)}
         </strong>
 
         <div>
@@ -162,12 +160,17 @@ function SiteDetailPanel({ site }) {
       <div className="site-detail-panel__section">
 
         <span className="site-detail-panel__section-label">
-          WHY RECOMMENDED
+          SCORE EXPLANATION
         </span>
 
         <p className="site-detail-panel__reason">
           {recommendationReason}
         </p>
+        {site.contributions && <ul className="site-detail-panel__contributions">
+          {Object.entries(site.contributions).map(([factor, value]) =>
+            <li key={factor}>{factor}: {value.toFixed(2)} points</li>)}
+        </ul>}
+
 
       </div>
 

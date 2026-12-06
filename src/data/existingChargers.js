@@ -7,7 +7,7 @@ const existingChargers = [
     latitude: 26.2289,
     longitude: 78.1812,
     type: 'DC Fast',
-    status: 'Mapped',
+    status: 'Unverified example',
   },
 
   {
@@ -18,7 +18,7 @@ const existingChargers = [
     latitude: 26.2038,
     longitude: 78.1584,
     type: 'Public / Hotel',
-    status: 'Mapped',
+    status: 'Unverified example',
   },
 
   {
@@ -29,7 +29,7 @@ const existingChargers = [
     latitude: 26.2127,
     longitude: 78.1937,
     type: 'Public',
-    status: 'Mapped',
+    status: 'Unverified example',
   },
 
   {
@@ -40,7 +40,7 @@ const existingChargers = [
     latitude: 26.2268,
     longitude: 78.2237,
     type: 'Public',
-    status: 'Mapped',
+    status: 'Unverified example',
   },
 
   {
@@ -51,7 +51,7 @@ const existingChargers = [
     latitude: 26.2602,
     longitude: 78.1708,
     type: 'Public',
-    status: 'Mapped',
+    status: 'Unverified example',
   },
 
   {
@@ -62,7 +62,7 @@ const existingChargers = [
     latitude: 26.2831,
     longitude: 78.2268,
     type: 'Public',
-    status: 'Mapped',
+    status: 'Unverified example',
   },
 
   {
@@ -73,7 +73,7 @@ const existingChargers = [
     latitude: 26.1835,
     longitude: 78.2133,
     type: 'Public',
-    status: 'Mapped',
+    status: 'Unverified example',
   },
 
   {
@@ -84,7 +84,7 @@ const existingChargers = [
     latitude: 26.2053,
     longitude: 78.1695,
     type: 'Public',
-    status: 'Mapped',
+    status: 'Unverified example',
   },
 ]
 

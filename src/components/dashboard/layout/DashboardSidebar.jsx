@@ -1,6 +1,7 @@
 import './DashboardSidebar.css'
 
 function DashboardSidebar({
+  allowCustom = false,
   activeLayers,
   setActiveLayers,
 
@@ -122,7 +123,7 @@ function DashboardSidebar({
             <span className="dashboard-layer__dot dashboard-layer__dot--cyan" />
 
             <span>
-              Existing Chargers
+              Example Charger Records
             </span>
 
           </div>
@@ -282,6 +283,7 @@ function DashboardSidebar({
               )
             }
           >
+            {allowCustom && <option value="custom">Custom weights</option>}
             <option value="balanced">
               Balanced
             </option>

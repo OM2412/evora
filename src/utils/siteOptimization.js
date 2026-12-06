@@ -1,69 +1,23 @@
-function toRadians(value) {
-  return (value * Math.PI) / 180
-}
-
-export function calculateDistanceKm(
-  lat1,
-  lon1,
-  lat2,
-  lon2,
-) {
-  const earthRadiusKm = 6371
-
-  const latitudeDifference = toRadians(lat2 - lat1)
-  const longitudeDifference = toRadians(lon2 - lon1)
-
-  const latitude1 = toRadians(lat1)
-  const latitude2 = toRadians(lat2)
-
-  const a =
-    Math.sin(latitudeDifference / 2) ** 2 +
-    Math.cos(latitude1) *
-      Math.cos(latitude2) *
-      Math.sin(longitudeDifference / 2) ** 2
-
-  const c =
-    2 *
-    Math.atan2(
-      Math.sqrt(a),
-      Math.sqrt(1 - a),
-    )
-
-  return earthRadiusKm * c
-}
-
-export function selectRecommendedSites(
-  rankedSites,
-  stationCount = 5,
-  minimumSpacingKm = 2,
-) {
-  const selectedSites = []
-
-  for (const candidate of rankedSites) {
-    const isFarEnough =
-      selectedSites.length === 0 ||
-      selectedSites.every((selectedSite) => {
-        const distance = calculateDistanceKm(
-          candidate.latitude,
-          candidate.longitude,
-          selectedSite.latitude,
-          selectedSite.longitude,
-        )
-
-        return distance >= minimumSpacingKm
-      })
-
-    if (isFarEnough) {
-      selectedSites.push(candidate)
-    }
-
-    if (selectedSites.length >= stationCount) {
-      break
-    }
+export function calculateDistanceKm(lat1, lon1, lat2, lon2) {
+  if (![lat1, lon1, lat2, lon2].every(Number.isFinite) ||
+    Math.abs(lat1) > 90 || Math.abs(lat2) > 90 || Math.abs(lon1) > 180 || Math.abs(lon2) > 180) {
+    throw new Error('Invalid coordinates')
   }
-
-  return selectedSites.map((site, index) => ({
-    ...site,
-    recommendationRank: index + 1,
-  }))
+  const rad = value => value * Math.PI / 180
+  const a = Math.sin(rad(lat2 - lat1) / 2) ** 2 +
+    Math.cos(rad(lat1)) * Math.cos(rad(lat2)) * Math.sin(rad(lon2 - lon1) / 2) ** 2
+  return 6371.0088 * 2 * Math.asin(Math.sqrt(Math.max(0, Math.min(1, a))))
+}
+export function selectRecommendedSites(rankedSites, stationCount = 5, minimumSpacingKm = 2) {
+  if (!Number.isInteger(stationCount) || stationCount < 1 || stationCount > 20 ||
+    !Number.isFinite(minimumSpacingKm) || minimumSpacingKm < 0 || minimumSpacingKm > 100) {
+    throw new Error('Invalid station count or spacing')
+  }
+  const selected = []
+  for (const candidate of rankedSites) {
+    if (selected.length >= stationCount) break
+    if (selected.every(site => calculateDistanceKm(candidate.latitude, candidate.longitude,
+      site.latitude, site.longitude) >= minimumSpacingKm)) selected.push(candidate)
+  }
+  return selected.map((site, index) => ({ ...site, recommendationRank: index + 1 }))
 }

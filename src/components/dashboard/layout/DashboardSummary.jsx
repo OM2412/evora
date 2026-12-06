@@ -11,6 +11,7 @@ function DashboardSummary({
   const formatGoal = (goal) => {
     const labels = {
       balanced: 'Balanced',
+      custom: 'Custom weights',
       demand: 'Demand Priority',
       renewable: 'Renewable Priority',
       coverage: 'Coverage Priority',
