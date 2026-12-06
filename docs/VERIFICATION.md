@@ -25,6 +25,12 @@ compiler profile compiled the same Java-21 source and ran the tests. The normal
 JDK build and browser suite are configured in `.github/workflows/verify.yml`;
 CI results must be inspected separately, not inferred from the presence of YAML.
 
+Initial remote CI run: https://github.com/OM2412/evora/actions/runs/47688434791
+Normal JDK-21 Maven verify, Node tests, lint and Vite build all passed. Three browser
+tests passed (real Java analysis/report export, API failure and custom weights).
+The fourth caught mobile horizontal overflow. Responsive summary/header fixes are
+included; rerun results must be checked before closing this acceptance gate.
+
 ## Recorded HTTP example
 
 The complete actual response is `docs/example-report.json`.

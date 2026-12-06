@@ -55,6 +55,12 @@ test('static demo remains explicitly separate and mobile layout does not overflo
   await page.getByLabel('Analysis mode').selectOption('demo')
   await expect(page.getByRole('heading', { name: 'Static demonstration' })).toBeVisible()
   await expect(page.getByRole('button', { name: 'Download reproducible JSON report' })).toHaveCount(0)
-  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
+  const overflow = await page.evaluate(() => ({
+    viewport: window.innerWidth,
+    documentWidth: document.documentElement.scrollWidth,
+    offenders: [...document.querySelectorAll('body *')].filter(el => el.getBoundingClientRect().right > window.innerWidth + 1)
+      .slice(0, 12).map(el => ({ tag: el.tagName, class: typeof el.className === 'string' ? el.className : '', right: el.getBoundingClientRect().right })),
+  }))
+  expect(overflow.documentWidth, JSON.stringify(overflow)).toBeLessThanOrEqual(overflow.viewport)
   await page.screenshot({ path: info.outputPath('evora-mobile.png'), fullPage: true })
 })

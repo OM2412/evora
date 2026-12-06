@@ -150,3 +150,15 @@
 .analysis-custom-weights label {display:flex;align-items:center;justify-content:space-between;gap:5px;font-size:11px;margin:8px 0;}
 .analysis-custom-weights input {width:60px;background:#16251c;border:1px solid #3c5745;color:#fff;padding:5px;}
 .analysis-custom-weights small {font-size:10px;}
+/* The original summary's implicit grid tracks overflowed narrow viewports. */
+.dashboard-summary {grid-template-columns:repeat(6,minmax(0,1fr));}
+.dashboard-summary .dashboard-summary__divider {display:none;}
+.dashboard-summary > div {min-width:0;padding:0 12px;gap:8px;}
+.dashboard-summary strong {overflow-wrap:anywhere;}
+@media(max-width:760px) {
+ .dashboard-summary {grid-template-columns:repeat(2,minmax(0,1fr));padding:12px;gap:12px;}
+ .dashboard-summary > div {min-width:0;padding:8px;}
+ .dashboard-topbar {grid-template-columns:minmax(0,1fr) auto;padding:0 12px;gap:10px;}
+ .dashboard-topbar__page,.dashboard-topbar__divider {display:none;}
+ .dashboard-topbar__right {gap:8px;}
+}
